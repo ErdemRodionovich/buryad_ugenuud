@@ -50,7 +50,7 @@ There are many things TODO:
 * V - polls pagination, filters
   * open/closed polls are separate in db
   * V (client side)- additional indexes for fast search and sort
-  * worker side?
+  * worker side? streams in wordker
 * V - QR code in pairing
 * E2E tests
 * Android device testing and Play submission (see mobile/README.md)
@@ -71,6 +71,9 @@ There are many things TODO:
 * After publishing poll, open just created one
 * Remove poll button
 * Landscape format of screen
+* Edit published poll - cannot change options, other yes
+* There is no descriptions in while creating poll, there is no button "Remove option"
+* Make better styling of creating poll: emphasize distinct options from each other
 
 <br>
 This app is based on P2P platform [Pear](https://docs.pears.com/)
