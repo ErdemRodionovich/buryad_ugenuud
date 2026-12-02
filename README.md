@@ -74,6 +74,7 @@ There are many things TODO:
 * Edit published poll - cannot change options, other yes
 * There is no descriptions in while creating poll, there is no button "Remove option"
 * Make better styling of creating poll: emphasize distinct options from each other
+* How to check if Buryat word already exists?
 
 <br>
 This app is based on P2P platform [Pear](https://docs.pears.com/)
