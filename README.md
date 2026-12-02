@@ -75,6 +75,7 @@ There are many things TODO:
 * There is no descriptions in while creating poll, there is no button "Remove option"
 * Make better styling of creating poll: emphasize distinct options from each other
 * How to check if Buryat word already exists?
+* Explanatory dictionary
 
 <br>
 This app is based on P2P platform [Pear](https://docs.pears.com/)
