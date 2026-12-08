@@ -53,9 +53,9 @@ There are many things TODO:
   * worker side? streams in wordker
 * V - QR code in pairing
 * E2E tests
-* Android device testing and Play submission (see mobile/README.md)
-* iOS
-* publish
+* V - Android device testing and Play submission (see mobile/README.md)
+* V - iOS
+* V - publish
 * Windows store
 * Ubuntu app store
 * Ask for review
