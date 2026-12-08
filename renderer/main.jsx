@@ -10,7 +10,7 @@ import { Profile } from './Profile'
 import { Pairing } from './Pairing'
 import { LanguageRoles } from './LanguageRoles'
 import { UserPage } from './UserPage'
-import { Notifications } from './Notifications'
+import { Notifications, notificationMessage } from './Notifications'
 import { TranslateWord } from './TranslateWord'
 import {
   TranslationAPI_Context,
@@ -71,6 +71,8 @@ function App() {
     useContext(PollContext)
   const activeLanguageIdRef = useRef(activeLanguageId)
   activeLanguageIdRef.current = activeLanguageId
+  const translateRef = useRef(t)
+  translateRef.current = t
 
   const activeLanguage = findActiveLanguage()
   const currentRoles =
@@ -157,6 +159,14 @@ function App() {
         }))
       }
       if (parsed?.type === 'notifications') setNotifications(parsed.data)
+      if (parsed?.type === 'native-notification') {
+        const body = notificationMessage(parsed.data, translateRef.current)
+        if (body) {
+          window.bridge
+            .showNativeNotification({ title: translateRef.current('Notifications'), body })
+            .catch((error) => console.error('Failed to show native notification:', error))
+        }
+      }
       if (parsed?.type === 'error') setNotice(parsed.data)
       if (parsed?.type === 'peers') setPeerCount(parsed.data)
       if (parsed?.type === 'profile') {

@@ -128,6 +128,9 @@ export function createMobileBridgeScript(version, enableDebug = false) {
         pkg: function () {
           return { version: ${JSON.stringify(version)} }
         },
+        showNativeNotification: function (notification) {
+          return send('showNativeNotification', notification, true)
+        },
         startWorker: function (specifier) {
           send('startWorker', { specifier }, false)
         },

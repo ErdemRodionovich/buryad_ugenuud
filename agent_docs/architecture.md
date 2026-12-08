@@ -77,6 +77,11 @@ The code is small — read it for the wiring; below are only the non-obvious fac
   Notifications cover comments on polls the user created or voted on, poll
   closure, saved translations originating from the user's poll, own role changes,
   paired-device changes, and nonzero batches of new polls.
+  Newly created notification events are sent separately to the platform host:
+  Electron uses OS notifications on desktop, while the React Native host uses
+  local notifications on Android and iOS. Mobile permission is requested when
+  the first notification is presented; notification history remains local to the
+  app and does not rely on a push service.
   The joined-member list is sent to language administrators only; poll responses
   include only the creator's matching snapshot.
   Pairing requests and approvals are signed and expire after 24 hours. A

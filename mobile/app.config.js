@@ -10,6 +10,7 @@ module.exports = {
     icon: '../buryad_ugenuud_icon.png',
     plugins: [
       'pear-runtime-react-native',
+      'expo-notifications',
       [
         'expo-build-properties',
         {

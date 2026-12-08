@@ -9,6 +9,8 @@ contextBridge.exposeInMainWorld('bridge', {
   pkg() {
     return ipcRenderer.sendSync('pkg')
   },
+  showNativeNotification: (notification) =>
+    ipcRenderer.invoke('app:showNativeNotification', notification),
   applyUpdate: () => ipcRenderer.invoke('pear:applyUpdate'),
   appAfterUpdate: () => ipcRenderer.invoke('app:afterUpdate'),
   restartApp: () => ipcRenderer.invoke('app:restart'),

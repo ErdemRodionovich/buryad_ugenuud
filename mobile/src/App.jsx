@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import * as Clipboard from 'expo-clipboard'
+import * as Notifications from 'expo-notifications'
 import { reloadAppAsync } from 'expo-modules-core'
 import { WebView } from 'react-native-webview'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
@@ -19,6 +20,56 @@ const workerSpecifier = '/workers/main.js'
 const appName = packageJson.productName ?? packageJson.name
 const isDebugBuild = globalThis.__DEV__ === true
 const bridgeScript = createMobileBridgeScript(packageJson.version, isDebugBuild)
+let nativeNotificationQueue = Promise.resolve()
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true
+  })
+})
+
+function showNativeNotification(notification) {
+  const result = nativeNotificationQueue.then(async () => {
+    const { title, body } = notification ?? {}
+    if (typeof title !== 'string' || typeof body !== 'string' || !title || !body) {
+      throw new Error('A notification title and body are required')
+    }
+
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync('activity', {
+        name: 'Buryad Ugenuud',
+        importance: Notifications.AndroidImportance.HIGH,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: '#1d4a3b'
+      })
+    }
+
+    let permissions = await Notifications.getPermissionsAsync()
+    if (permissions.status !== 'granted' && permissions.canAskAgain) {
+      permissions = await Notifications.requestPermissionsAsync()
+    }
+    if (permissions.status !== 'granted') return false
+
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: title.slice(0, 100),
+        body: body.slice(0, 500),
+        sound: 'default',
+        channelId: Platform.OS === 'android' ? 'activity' : undefined
+      },
+      trigger: null
+    })
+    return true
+  })
+  nativeNotificationQueue = result.then(
+    () => undefined,
+    () => undefined
+  )
+  return result
+}
 
 function debugLog(scope, message, details) {
   if (isDebugBuild) {
@@ -160,6 +211,9 @@ function AppContent() {
           case 'restartApp':
             await restartApp()
             result = true
+            break
+          case 'showNativeNotification':
+            result = await showNativeNotification(message.payload)
             break
           case 'yTranslate':
             result = await yTranslate(message.payload)

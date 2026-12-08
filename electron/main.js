@@ -1,6 +1,6 @@
 /* global MAIN_WINDOW_VITE_DEV_SERVER_URL */
 
-const { app, BrowserWindow, ipcMain, session } = require('electron')
+const { app, BrowserWindow, ipcMain, Notification, session } = require('electron')
 const os = require('os')
 const path = require('path')
 const fs = require('fs')
@@ -40,6 +40,22 @@ if (pearStore) app.setPath('userData', pearStore)
 
 ipcMain.on('pkg', (evt) => {
   evt.returnValue = pkg
+})
+ipcMain.handle('app:showNativeNotification', (_evt, notification) => {
+  if (!Notification.isSupported()) return false
+  if (
+    typeof notification?.title !== 'string' ||
+    typeof notification?.body !== 'string' ||
+    !notification.title ||
+    !notification.body
+  ) {
+    throw new Error('A notification title and body are required')
+  }
+  new Notification({
+    title: notification.title.slice(0, 100),
+    body: notification.body.slice(0, 500)
+  }).show()
+  return true
 })
 
 function getAppPath() {

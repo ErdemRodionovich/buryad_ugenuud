@@ -1,7 +1,7 @@
 import { useI18n } from './I18nContext'
 import './styles.css'
 
-function notificationMessage(notification, t) {
+export function notificationMessage(notification, t) {
   if (notification.type === 'new-polls') {
     const values = { count: notification.count, language: notification.languageName }
     return notification.count === 1
