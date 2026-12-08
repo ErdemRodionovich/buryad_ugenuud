@@ -160,6 +160,9 @@ const translations = {
       'Энэ түхеэрэмжын хандаха эрхэ хаажа, бүридхэлые шэнэлхэ аргагүй болгохотнай гү?',
     'Remove avatar': 'Аватар арилгаха',
     'Remove comment': 'Тайлбари арилгаха',
+    'Remove poll': 'Асуулга арилгаха',
+    'Remove this poll and all of its votes and comments?':
+      'Энэ асуулга болон бүхы һаналнууд ба тайлбаринуудые арилгахатнай гү?',
     'Remove translation': 'Оршуулга арилгаха',
     'Remove word': 'Үгэ арилгаха',
     'Remove whole translation': 'Бүхы оршуулга арилгаха',
@@ -443,6 +446,9 @@ const translations = {
       'Отозвать доступ этого устройства и запретить ему синхронизацию профиля?',
     'Remove avatar': 'Удалить аватар',
     'Remove comment': 'Удалить комментарий',
+    'Remove poll': 'Удалить опрос',
+    'Remove this poll and all of its votes and comments?':
+      'Удалить этот опрос, все голоса и комментарии?',
     'Remove translation': 'Удалить перевод',
     'Remove word': 'Удалить слово',
     'Remove whole translation': 'Удалить весь перевод',

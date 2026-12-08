@@ -542,6 +542,27 @@ export function Polls({
                 {t('Close voting')}
               </button>
             )}
+            {selectedPoll.canRemove && (
+              <button
+                className='close-vote'
+                onClick={() => {
+                  if (
+                    globalThis.confirm(t('Remove this poll and all of its votes and comments?'))
+                  ) {
+                    request({
+                      type: 'poll',
+                      data: {
+                        cmd: 'remove',
+                        languageId: activeLanguageId,
+                        pollId: selectedPoll.id
+                      }
+                    })
+                  }
+                }}
+              >
+                {t('Remove poll')}
+              </button>
+            )}
             <section className='poll-comments'>
               <div className='section-heading'>
                 <h3>{t('Comments')}</h3>

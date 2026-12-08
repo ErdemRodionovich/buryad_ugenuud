@@ -70,6 +70,8 @@ The code is small — read it for the wiring; below are only the non-obvious fac
   the snapshot stored in that language. Membership is recorded on explicit
   language creation/join and refreshed in joined languages whenever the profile
   is saved; opening an existing language does not append a membership record.
+  Poll removals are signed and replay-validated against creator or administrator
+  authority, and remove the poll's votes, comments, and reactions from the view.
   The joined-member list is sent to language administrators only; poll responses
   include only the creator's matching snapshot.
   Pairing requests and approvals are signed and expire after 24 hours. A

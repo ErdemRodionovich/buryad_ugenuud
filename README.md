@@ -69,7 +69,7 @@ There are many things TODO:
   * README
   * User guide
 * After publishing poll, open just created one
-* Remove poll button
+* V - Remove poll button
 * Landscape format of screen
 * Edit published poll - cannot change options, other yes
 * There is no descriptions in while creating poll, there is no button "Remove option"
