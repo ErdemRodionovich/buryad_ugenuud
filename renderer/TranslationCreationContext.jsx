@@ -4,6 +4,7 @@ export const TranslationCreationContext = createContext();
 
 export function TranslationCreationProvider({ children }) {
   const [translationID, setTranslationID] = useState('')
+  const [sourcePollId, setSourcePollId] = useState('')
   const [languageOfWordForTranslation, setLanguageOfWordForTranslation] = useState('')
   const [wordsForTranslation, setWordsForTranslation] = useState(['']);
   const [translations, setTranslations] = useState([{ translation: '', description: '', media: [] }]);
@@ -12,6 +13,8 @@ export function TranslationCreationProvider({ children }) {
     <TranslationCreationContext.Provider value={{
       translationID,
       setTranslationID,
+      sourcePollId,
+      setSourcePollId,
       languageOfWordForTranslation,
       setLanguageOfWordForTranslation,
       wordsForTranslation,

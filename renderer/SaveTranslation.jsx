@@ -14,6 +14,8 @@ export function SaveTranslation() {
   const {
     translationID,
     setTranslationID,
+    sourcePollId,
+    setSourcePollId,
     languageOfWordForTranslation,
     setLanguageOfWordForTranslation,
     wordsForTranslation,
@@ -57,6 +59,7 @@ export function SaveTranslation() {
       data: {
         cmd: 'save',
         translationID,
+        sourcePollId,
         languageId: activeLanguageId,
         languageOfWordForTranslation,
         wordsForTranslation,
@@ -70,6 +73,7 @@ export function SaveTranslation() {
     setWordsForTranslation([''])
     setTranslations([{ translation: '', description: '', media: [] }])
     setTranslationID('')
+    setSourcePollId('')
   }
 
   function removeWholeTranslation() {

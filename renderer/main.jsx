@@ -10,6 +10,7 @@ import { Profile } from './Profile'
 import { Pairing } from './Pairing'
 import { LanguageRoles } from './LanguageRoles'
 import { UserPage } from './UserPage'
+import { Notifications } from './Notifications'
 import { TranslateWord } from './TranslateWord'
 import {
   TranslationAPI_Context,
@@ -47,6 +48,7 @@ function App() {
   const [pairingRequestCode, setPairingRequestCode] = useState('')
   const [pairingApprovalCode, setPairingApprovalCode] = useState('')
   const [pairingConnectionStatuses, setPairingConnectionStatuses] = useState({})
+  const [notifications, setNotifications] = useState([])
   const [languageName, setLanguageName] = useState('')
   const [languageDescription, setLanguageDescription] = useState('')
   const [joinKey, setJoinKey] = useState('')
@@ -85,6 +87,7 @@ function App() {
   const { setFoundTranslations } = useContext(SearchTranslationContext)
   const {
     setTranslationID,
+    setSourcePollId,
     setLanguageOfWordForTranslation,
     setWordsForTranslation,
     setTranslations
@@ -153,6 +156,7 @@ function App() {
           [`${parsed.languageId}/${parsed.pollId}`]: parsed.data
         }))
       }
+      if (parsed?.type === 'notifications') setNotifications(parsed.data)
       if (parsed?.type === 'error') setNotice(parsed.data)
       if (parsed?.type === 'peers') setPeerCount(parsed.data)
       if (parsed?.type === 'profile') {
@@ -187,6 +191,7 @@ function App() {
       }
       if (parsed?.type === 'translation-for-edit') {
         setTranslationID(parsed.data.translationID)
+        setSourcePollId(parsed.data.sourcePollId || '')
         setTranslations(parsed.data.translations)
         setLanguageOfWordForTranslation(parsed.data.languageOfWordForTranslation)
         setWordsForTranslation(parsed.data.wordsForTranslation)
@@ -212,6 +217,7 @@ function App() {
     send({ type: 'profile', data: { cmd: 'get' } })
     send({ type: 'pairing', data: { cmd: 'status' } })
     send({ type: 'language', data: { cmd: 'list' } })
+    send({ type: 'notifications', data: { cmd: 'get' } })
   }, [])
 
   useEffect(() => {
@@ -292,6 +298,7 @@ function App() {
 
   function makeTranslation(poll, option) {
     setTranslationID('')
+    setSourcePollId(poll.id)
     setLanguageOfWordForTranslation(poll.translationDetails.languageOfWordForTranslation)
     setWordsForTranslation([...poll.translationDetails.wordsForTranslation])
     setTranslations([
@@ -337,8 +344,24 @@ function App() {
   }
 
   function navigateToPage(nextPage) {
+    if (nextPage === 'add-translation') setSourcePollId('')
     setPage((currentPage) => (currentPage === nextPage && activeLanguage ? 'language' : nextPage))
   }
+
+  function openNotification(notification) {
+    request({
+      type: 'notifications',
+      data: { cmd: 'mark-read', notificationId: notification.id }
+    })
+    if (notification.languageId) {
+      selectLanguage(notification.languageId)
+      if (notification.pollId) setSelectedPollId(notification.pollId)
+      return
+    }
+    setPage('notifications')
+  }
+
+  const unreadNotificationCount = notifications.filter((notification) => !notification.read).length
 
   return (
     <main className='container'>
@@ -367,6 +390,21 @@ function App() {
                 t('Language library')}
           </h1>
         </div>
+        {profileLoaded && profile.nickname && (
+          <button
+            className='notification-toggle'
+            type='button'
+            aria-label={t('Notifications with unread count: {count}', {
+              count: unreadNotificationCount
+            })}
+            onClick={() => setPage('notifications')}
+          >
+            {t('Notifications')}
+            {unreadNotificationCount > 0 && (
+              <span className='notification-count'>{unreadNotificationCount}</span>
+            )}
+          </button>
+        )}
         <span
           className='status'
           role='status'
@@ -418,6 +456,17 @@ function App() {
               </button>
             </div>
             <nav className='app-menu'>
+              <button
+                className={page === 'notifications' ? 'active' : ''}
+                type='button'
+                onClick={() => {
+                  setPage('notifications')
+                  setMenuOpen(false)
+                }}
+              >
+                {t('Notifications')}
+                {unreadNotificationCount > 0 ? ` (${unreadNotificationCount})` : ''}
+              </button>
               <button
                 className={page === 'profile' ? 'active' : ''}
                 type='button'
@@ -553,6 +602,15 @@ function App() {
             </button>
           )}
           <div className={selectedUser ? 'route-content hidden' : 'route-content'}>
+            {page === 'notifications' && (
+              <Notifications
+                items={notifications}
+                onMarkAllRead={() =>
+                  request({ type: 'notifications', data: { cmd: 'mark-all-read' } })
+                }
+                onOpen={openNotification}
+              />
+            )}
             {page === 'profile' && (
               <Profile
                 profile={profile}

@@ -61,7 +61,7 @@ There are many things TODO:
 * Ask for review
 * antibot protection
 * "report user" button, autoban system
-* notifications
+* V - In-app notifications (poll activity, roles, devices, and new polls)
 * make pairing flow easy
 * Буряад корпус API? [http://corpora.imbtarchive.ru/](http://corpora.imbtarchive.ru/)
 * hint list of similar words during type of word for search

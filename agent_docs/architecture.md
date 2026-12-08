@@ -72,6 +72,11 @@ The code is small — read it for the wiring; below are only the non-obvious fac
   is saved; opening an existing language does not append a membership record.
   Poll removals are signed and replay-validated against creator or administrator
   authority, and remove the poll's votes, comments, and reactions from the view.
+  In-app notification snapshots and read state are stored per user and device in
+  the local registry, so paired devices maintain independent unread feeds.
+  Notifications cover comments on polls the user created or voted on, poll
+  closure, saved translations originating from the user's poll, own role changes,
+  paired-device changes, and nonzero batches of new polls.
   The joined-member list is sent to language administrators only; poll responses
   include only the creator's matching snapshot.
   Pairing requests and approvals are signed and expire after 24 hours. A
