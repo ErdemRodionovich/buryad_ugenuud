@@ -34,7 +34,7 @@ module.exports = {
     },
     android: {
       package: 'com.erdem.badluev.buryadugenuud',
-      versionCode: 4,
+      versionCode: 5,
       adaptiveIcon: {
         foregroundImage: '../buryad_ugenuud_icon.png',
         backgroundColor: '#fbfcf8'

@@ -136,6 +136,12 @@ npm run android:aab
 Release tasks fail when any signing variable is missing rather than producing a
 debug-signed bundle.
 
+Release builds enable Android R8 minification and obfuscation. This renames and
+optimizes Java/Kotlin bytecode in DEX files; it does not obfuscate the bundled
+web UI or native `.so` libraries. Test the signed release build before
+submission, and retain the generated `mapping.txt` so obfuscated crash traces
+can be de-obfuscated.
+
 ## Store submission checklist
 
 Before App Store or Play publication:
