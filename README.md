@@ -76,6 +76,7 @@ There are many things TODO:
 * Make better styling of creating poll: emphasize distinct options from each other
 * How to check if Buryat word already exists?
 * Explanatory dictionary
+* About page inside app
 
 <br>
 This app is based on P2P platform [Pear](https://docs.pears.com/)

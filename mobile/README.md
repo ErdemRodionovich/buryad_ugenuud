@@ -45,10 +45,11 @@ npm run android
 Both prebuild commands create the Vite UI and bundle the current source from the
 sibling `worker/` repository. A temporary `worker/node_modules` link reuses the
 root app dependency tree during bundling and addon linking, then is removed.
-Android additionally links native `.so` addons. On iOS, CocoaPods links matching
-worker addon XCFrameworks. This keeps both package manifests and lockfiles
-unchanged while ensuring the bundle contains the profile and language handlers
-used by this UI.
+Android additionally links native `.so` addons. On iOS, CocoaPods links the
+worker addon XCFrameworks not already supplied by `react-native-bare-kit`,
+avoiding duplicate framework names. This keeps both package manifests and
+lockfiles unchanged while ensuring the bundle contains the profile and
+language handlers used by this UI.
 
 The command builds the existing React UI, bundles the worker for Android
 arm64-v8a and x86_64, links the exact worker native addons and their native
@@ -87,6 +88,10 @@ Expo development server in this directory first and leave it running:
 ```sh
 npm run start
 ```
+
+The iOS prebuild configures the `UIScene` lifecycle required by current iOS
+SDKs. Rerun `npm run prebuild:ios` after changing the native app configuration
+or its config plugins.
 
 Then reload the app. The iOS simulator and USB-connected iPhone use the Mac's
 Metro server on port 8081; for a physical device, ensure it can reach the Mac on

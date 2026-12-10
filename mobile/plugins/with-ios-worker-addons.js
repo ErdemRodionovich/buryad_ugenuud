@@ -24,6 +24,16 @@ function withIosWorkerAddons(config) {
     async (modConfig) => {
       const { projectRoot } = modConfig.modRequest
       const outputPath = path.join(projectRoot, 'worker-addons-ios', 'Frameworks')
+      const bareKitIOSPath = path.join(projectRoot, 'node_modules', 'react-native-bare-kit', 'ios')
+      const bareKitFrameworks = new Set()
+
+      for (const directory of [bareKitIOSPath, path.join(bareKitIOSPath, 'addons')]) {
+        for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+          if (entry.isDirectory() && entry.name.endsWith('.xcframework')) {
+            bareKitFrameworks.add(entry.name)
+          }
+        }
+      }
 
       fs.rmSync(outputPath, { recursive: true, force: true })
       fs.mkdirSync(outputPath, { recursive: true })
@@ -41,6 +51,12 @@ function withIosWorkerAddons(config) {
           throw new Error('Bare Link did not generate any iOS worker addon frameworks.')
         }
       })
+
+      for (const framework of fs.readdirSync(outputPath)) {
+        if (bareKitFrameworks.has(framework)) {
+          fs.rmSync(path.join(outputPath, framework), { recursive: true, force: true })
+        }
+      }
 
       return modConfig
     }

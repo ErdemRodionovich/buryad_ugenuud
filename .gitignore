@@ -14,3 +14,4 @@ mobile/src/worker.bundle.js
 mobile/web/
 mobile/worker-addons/
 mobile/worker-addons-ios/Frameworks/
+.DS_Store

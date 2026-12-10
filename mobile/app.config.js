@@ -22,12 +22,24 @@ module.exports = {
         }
       ],
       './plugins/with-android-web-assets',
-      './plugins/with-ios-worker-addons'
+      './plugins/with-ios-worker-addons',
+      './plugins/with-ios-scene-lifecycle'
     ],
     ios: {
       bundleIdentifier: 'com.erdem.badluev.buryadugenuud',
       buildNumber: '1',
       infoPlist: {
+        UIApplicationSceneManifest: {
+          UIApplicationSupportsMultipleScenes: false,
+          UISceneConfigurations: {
+            UIWindowSceneSessionRoleApplication: [
+              {
+                UISceneConfigurationName: 'Default Configuration',
+                UISceneDelegateClassName: '$(PRODUCT_MODULE_NAME).SceneDelegate'
+              }
+            ]
+          }
+        },
         NSCameraUsageDescription:
           'Allow Buryad Ugenuud to use the camera to scan a device-pairing QR code.'
       }
